@@ -76,6 +76,9 @@
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
+  <audio id="bgMusic" loop>
+    <source src="Apocalypse_spotdown.org.mp3" type="audio/mpeg">
+</audio>
 <div class="haze" aria-hidden="true"></div>
 <div class="vig" aria-hidden="true"></div>
 
@@ -705,6 +708,14 @@ requestAnimationFrame(t0 => { last = t0; frameLoop(t0); });
 requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
   try { boot(); } catch (e) { console.error(e); document.body.classList.add('nogl'); }
 }, 40)));
+</script>
+  <script>
+const music = document.getElementById("bgMusic");
+
+document.addEventListener("click", function startMusic() {
+    music.volume = 0.35;
+    music.play();
+}, { once: true });
 </script>
 </body>
 </html>
